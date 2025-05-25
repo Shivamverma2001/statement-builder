@@ -6,50 +6,67 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Info, Clock } from "lucide-react"
 
-// Sample data for sub-assets
-const subAssetData = [
+// Sub Asset class data
+const subAssetClassData = [
   {
-    name: "Large Cap Equities",
-    percentage: 45.32,
-    currentValue: 9.02,
-    absoluteReturn: 512.45,
-    contributionToMWR: 8.75,
-    color: "#8884d8",
+    name: "Listed Equities",
+    percentage: 68.35,
+    currentValue: 13610000,
+    absoluteReturn: 1450000,
+    contributionToMWR: 21.41,
+    color: "#8B4513", // Brown
   },
   {
-    name: "Mid Cap Equities",
-    percentage: 22.18,
-    currentValue: 4.41,
-    absoluteReturn: 287.63,
-    contributionToMWR: 4.92,
-    color: "#82ca9d",
+    name: "Bonds",
+    percentage: 21.12,
+    currentValue: 4200000,
+    absoluteReturn: -323850,
+    contributionToMWR: -4.79,
+    color: "#CD853F", // Peru
   },
   {
-    name: "Small Cap Equities",
-    percentage: 12.19,
-    currentValue: 2.43,
-    absoluteReturn: 116.75,
-    contributionToMWR: -0.87,
-    color: "#ffc658",
+    name: "Equity Structured Products",
+    percentage: 7.20,
+    currentValue: 1430000,
+    absoluteReturn: -503560,
+    contributionToMWR: -7.45,
+    color: "#D2B48C", // Tan
   },
   {
-    name: "Government Bonds",
-    percentage: 10.45,
-    currentValue: 2.08,
-    absoluteReturn: -89.32,
-    contributionToMWR: -1.53,
-    color: "#ff8042",
+    name: "Equity Funds",
+    percentage: 4.14,
+    currentValue: 824000,
+    absoluteReturn: -27340,
+    contributionToMWR: -0.40,
+    color: "#DEB887", // Burlywood
   },
   {
-    name: "Corporate Bonds",
-    percentage: 9.86,
-    currentValue: 1.96,
-    absoluteReturn: -42.76,
-    contributionToMWR: -0.73,
-    color: "#0088fe",
+    name: "Fixed Income Funds",
+    percentage: 0.90,
+    currentValue: 179670,
+    absoluteReturn: 4010,
+    contributionToMWR: 0.06,
+    color: "#A0522D", // Sienna
+  },
+  {
+    name: "Current Accounts",
+    percentage: 0.59,
+    currentValue: 116550,
+    absoluteReturn: 0,
+    contributionToMWR: 0.00,
+    color: "#8B4513", // Brown
+  },
+  {
+    name: "Loans",
+    percentage: -2.30,
+    currentValue: -457870,
+    absoluteReturn: 0,
+    contributionToMWR: 0.00,
+    color: "#CD853F", // Peru
   },
 ]
 
+// Visualization types
 type VisualizationType = "default" | "pie" | "bar" | "table"
 
 export function SubAssetDistribution() {
@@ -69,32 +86,32 @@ export function SubAssetDistribution() {
   const renderProgressBarView = () => {
     return (
       <div className="space-y-6 max-h-[400px] overflow-y-auto pr-2">
-        {subAssetData.map((item, index) => (
+        {subAssetClassData.map((subAssetClass, index) => (
           <div key={index} className="space-y-2">
             <div className="flex justify-between items-center">
-              <span className="text-lg text-gray-700">{item.name}</span>
-              <span className="text-lg font-semibold">{item.percentage.toFixed(2)}%</span>
+              <span className="text-lg text-gray-700">{subAssetClass.name}</span>
+              <span className="text-lg font-semibold">{subAssetClass.percentage.toFixed(2)}%</span>
             </div>
             <div className="w-full bg-gray-200 rounded-full h-4">
               <div
                 className="h-4 rounded-full"
                 style={{
-                  width: `${item.percentage}%`,
-                  backgroundColor: item.color,
+                  width: `${subAssetClass.percentage}%`,
+                  backgroundColor: subAssetClass.color,
                 }}
               ></div>
             </div>
             <div className="flex justify-between items-center mt-2">
               <div>
-                <div className="text-lg font-semibold">{formatCurrency(item.currentValue)}</div>
+                <div className="text-lg font-semibold">{formatCurrency(subAssetClass.currentValue)}</div>
                 <div className="text-sm text-gray-500">Current Value</div>
               </div>
               <div className="text-right">
                 <div
-                  className={`text-lg font-semibold ${item.absoluteReturn >= 0 ? "text-green-600" : "text-red-600"}`}
+                  className={`text-lg font-semibold ${subAssetClass.absoluteReturn >= 0 ? "text-green-600" : "text-red-600"}`}
                 >
-                  {item.absoluteReturn >= 0 ? "" : "- "}
-                  {formatCurrency(Math.abs(item.absoluteReturn))}
+                  {subAssetClass.absoluteReturn >= 0 ? "" : "- "}
+                  {formatCurrency(Math.abs(subAssetClass.absoluteReturn))}
                 </div>
                 <div className="text-sm text-gray-500">Absolute return</div>
               </div>
@@ -102,12 +119,12 @@ export function SubAssetDistribution() {
             <div className="flex items-center mt-1">
               <span className="text-gray-700">Contribution to Portfolio MWR</span>
               <span
-                className={`ml-auto px-2 py-1 rounded-md ${item.contributionToMWR >= 0 ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}
+                className={`ml-auto px-2 py-1 rounded-md ${subAssetClass.contributionToMWR >= 0 ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"}`}
               >
-                {item.contributionToMWR.toFixed(2)}%
+                {subAssetClass.contributionToMWR.toFixed(2)}%
               </span>
             </div>
-            {index < subAssetData.length - 1 && <hr className="my-4 border-gray-200" />}
+            {index < subAssetClassData.length - 1 && <hr className="my-4 border-gray-200" />}
           </div>
         ))}
       </div>
@@ -121,7 +138,7 @@ export function SubAssetDistribution() {
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
-              data={subAssetData}
+              data={subAssetClassData}
               cx="50%"
               cy="50%"
               labelLine={false}
@@ -131,7 +148,7 @@ export function SubAssetDistribution() {
               nameKey="name"
               label={({ name, percentage }) => `${name}: ${percentage.toFixed(2)}%`}
             >
-              {subAssetData.map((entry, index) => (
+              {subAssetClassData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Pie>
@@ -152,7 +169,7 @@ export function SubAssetDistribution() {
       <div className="h-[400px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={subAssetData}
+            data={subAssetClassData}
             margin={{
               top: 20,
               right: 30,
@@ -161,7 +178,7 @@ export function SubAssetDistribution() {
             }}
           >
             <Bar dataKey="percentage" fill="#8884d8">
-              {subAssetData.map((entry, index) => (
+              {subAssetClassData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Bar>
@@ -183,7 +200,7 @@ export function SubAssetDistribution() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Sub Asset</TableHead>
+              <TableHead>Sub Asset Class</TableHead>
               <TableHead className="text-right">Allocation</TableHead>
               <TableHead className="text-right">Current Value</TableHead>
               <TableHead className="text-right">Absolute Return</TableHead>
@@ -191,21 +208,21 @@ export function SubAssetDistribution() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {subAssetData.map((item, index) => (
+            {subAssetClassData.map((subAssetClass, index) => (
               <TableRow key={index}>
-                <TableCell className="font-medium">{item.name}</TableCell>
-                <TableCell className="text-right">{item.percentage.toFixed(2)}%</TableCell>
-                <TableCell className="text-right">{formatCurrency(item.currentValue)}</TableCell>
+                <TableCell className="font-medium">{subAssetClass.name}</TableCell>
+                <TableCell className="text-right">{subAssetClass.percentage.toFixed(2)}%</TableCell>
+                <TableCell className="text-right">{formatCurrency(subAssetClass.currentValue)}</TableCell>
                 <TableCell
-                  className={`text-right ${item.absoluteReturn >= 0 ? "text-green-600" : "text-red-600"}`}
+                  className={`text-right ${subAssetClass.absoluteReturn >= 0 ? "text-green-600" : "text-red-600"}`}
                 >
-                  {item.absoluteReturn >= 0 ? "" : "- "}
-                  {formatCurrency(Math.abs(item.absoluteReturn))}
+                  {subAssetClass.absoluteReturn >= 0 ? "" : "- "}
+                  {formatCurrency(Math.abs(subAssetClass.absoluteReturn))}
                 </TableCell>
                 <TableCell
-                  className={`text-right ${item.contributionToMWR >= 0 ? "text-green-600" : "text-red-600"}`}
+                  className={`text-right ${subAssetClass.contributionToMWR >= 0 ? "text-green-600" : "text-red-600"}`}
                 >
-                  {item.contributionToMWR.toFixed(2)}%
+                  {subAssetClass.contributionToMWR.toFixed(2)}%
                 </TableCell>
               </TableRow>
             ))}
@@ -233,7 +250,7 @@ export function SubAssetDistribution() {
     <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-2">
-          <h3 className="text-2xl font-bold">Sub Asset Wise Distribution</h3>
+          <h3 className="text-2xl font-bold">Sub Asset Class Wise Distribution</h3>
           <Info className="h-5 w-5 text-gray-400 cursor-help" />
         </div>
         <div className="flex items-center gap-4">

@@ -125,6 +125,9 @@ export function SectionCanvas({ sectionId, selectedComponent }: SectionCanvasPro
         } else if (selectedComponent === "asset-class-distribution") {
           defaultWidth = 450
           defaultHeight = 400
+        } else if (selectedComponent === "sub-asset-distribution") {
+          defaultWidth = 450
+          defaultHeight = 400
         }
 
         addComponentToSection(sectionId, {
@@ -323,6 +326,8 @@ export function SectionCanvas({ sectionId, selectedComponent }: SectionCanvasPro
       case "currency-distribution":
         return <CurrencyDollar className="h-6 w-6" />
       case "asset-class-distribution":
+        return <PieChartIcon className="h-6 w-6" />
+      case "sub-asset-distribution":
         return <PieChartIcon className="h-6 w-6" />
       case "text-block":
         return <Text className="h-6 w-6" />
@@ -2475,6 +2480,1163 @@ export function SectionCanvas({ sectionId, selectedComponent }: SectionCanvasPro
             )}
           </div>
         )
+      case "sub-asset-distribution":
+          const subAssetClassChartType = widgetChartTypes[component.id] || "default"
+  
+          return (
+            <div className="flex h-full w-full flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <p
+                    className="text-lg font-medium"
+                    style={{ color: colorTheme.headingTextColor, fontFamily: branding.headingFont }}
+                  >
+                    Sub Asset Wise Distribution
+                  </p>
+                  <Info className="h-4 w-4 text-muted-foreground" />
+                </div>
+                <div className="flex items-center gap-2">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="sm" className="h-8 px-2">
+                        {subAssetClassChartType === "default" && <PieChartIcon className="h-4 w-4 mr-1" />}
+                        {subAssetClassChartType === "table" && <Table className="h-4 w-4 mr-1" />}
+                        {subAssetClassChartType === "pie" && <PieChart className="h-4 w-4 mr-1" />}
+                        {subAssetClassChartType === "bar" && <BarChart3 className="h-4 w-4 mr-1" />}
+                        <ChevronDown className="h-3 w-3" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "default")}>
+                        <PieChartIcon className="mr-2 h-4 w-4" />
+                        Default View
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "pie")}>
+                        <PieChart className="mr-2 h-4 w-4" />
+                        Pie Chart
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "bar")}>
+                        <BarChart3 className="mr-2 h-4 w-4" />
+                        Bar Chart
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "table")}>
+                        <Table className="mr-2 h-4 w-4" />
+                        Table View
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <ExternalLink className="h-5 w-5 text-muted-foreground" />
+                </div>
+              </div>
+  
+              {subAssetClassChartType === "default" && (
+                <div className="mt-4 space-y-6 overflow-auto max-h-[calc(100%-40px)]">
+                  {/* Listed Equities */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Listed Equities</span>
+                      <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>68.35%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-gray-200">
+                      <div className="h-2 rounded-full" style={{ width: "68.35%", backgroundColor: "#a5785a" }}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div>
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 13.61M</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Current Value
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 1.45M</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Absolute return
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                        Contribution to Portfolio MWR
+                      </div>
+                      <div
+                        style={{
+                          backgroundColor: "rgba(22, 163, 74, 0.1)",
+                          color: colorTheme.positiveValueColor,
+                          fontFamily: branding.bodyFont,
+                          fontWeight: "bold",
+                          padding: "2px 8px",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        21.41%
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div className="h-px w-full bg-gray-200"></div>
+  
+                  {/* Bonds */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Bonds</span>
+                      <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>21.12%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-gray-200">
+                      <div className="h-2 rounded-full" style={{ width: "21.12%", backgroundColor: "#a5785a" }}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div>
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 4.2M</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Current Value
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 323.85K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Absolute return
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                        Contribution to Portfolio MWR
+                      </div>
+                      <div
+                        style={{
+                          backgroundColor: "rgba(220, 38, 38, 0.1)",
+                          color: colorTheme.negativeValueColor,
+                          fontFamily: branding.bodyFont,
+                          fontWeight: "bold",
+                          padding: "2px 8px",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        -4.79%
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div className="h-px w-full bg-gray-200"></div>
+  
+                  {/* Equity Structured Products */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Equity Structured Products</span>
+                      <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>7.20%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-gray-200">
+                      <div className="h-2 rounded-full" style={{ width: "7.20%", backgroundColor: "#a5785a" }}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div>
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 1.43M</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Current Value
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 503.56K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Absolute return
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                        Contribution to Portfolio MWR
+                      </div>
+                      <div
+                        style={{
+                          backgroundColor: "rgba(220, 38, 38, 0.1)",
+                          color: colorTheme.negativeValueColor,
+                          fontFamily: branding.bodyFont,
+                          fontWeight: "bold",
+                          padding: "2px 8px",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        -7.45%
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div className="h-px w-full bg-gray-200"></div>
+  
+                  {/* Equity Funds */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Equity Funds</span>
+                      <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>4.14%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-gray-200">
+                      <div className="h-2 rounded-full" style={{ width: "4.14%", backgroundColor: "#a5785a" }}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div>
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 824K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Current Value
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 27.34K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Absolute return
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                        Contribution to Portfolio MWR
+                      </div>
+                      <div
+                        style={{
+                          backgroundColor: "rgba(220, 38, 38, 0.1)",
+                          color: colorTheme.negativeValueColor,
+                          fontFamily: branding.bodyFont,
+                          fontWeight: "bold",
+                          padding: "2px 8px",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        -0.40%
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div className="h-px w-full bg-gray-200"></div>
+  
+                  {/* Fixed Income Funds */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Fixed Income Funds</span>
+                      <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>0.90%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-gray-200">
+                      <div className="h-2 rounded-full" style={{ width: "0.90%", backgroundColor: "#a5785a" }}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div>
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 179.67K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Current Value
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 4.01K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Absolute return
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                        Contribution to Portfolio MWR
+                      </div>
+                      <div
+                        style={{
+                          backgroundColor: "rgba(22, 163, 74, 0.1)",
+                          color: colorTheme.positiveValueColor,
+                          fontFamily: branding.bodyFont,
+                          fontWeight: "bold",
+                          padding: "2px 8px",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        0.06%
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div className="h-px w-full bg-gray-200"></div>
+  
+                  {/* Current Accounts */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Current Accounts</span>
+                      <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>0.59%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-gray-200">
+                      <div className="h-2 rounded-full" style={{ width: "0.59%", backgroundColor: "#a5785a" }}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div>
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 116.55K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Current Value
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 0</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Absolute return
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                        Contribution to Portfolio MWR
+                      </div>
+                      <div
+                        style={{
+                          backgroundColor: "rgba(22, 163, 74, 0.1)",
+                          color: colorTheme.positiveValueColor,
+                          fontFamily: branding.bodyFont,
+                          fontWeight: "bold",
+                          padding: "2px 8px",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        0.00%
+                      </div>
+                    </div>
+                  </div>
+  
+                  <div className="h-px w-full bg-gray-200"></div>
+  
+                  {/* Loans */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Loans</span>
+                      <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>-2.30%</span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-gray-200">
+                      <div className="h-2 rounded-full" style={{ width: "2.30%", backgroundColor: "#a5785a" }}></div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div>
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 457.87K</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Current Value
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 0</div>
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                          Absolute return
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>
+                        Contribution to Portfolio MWR
+                      </div>
+                      <div
+                        style={{
+                          backgroundColor: "rgba(22, 163, 74, 0.1)",
+                          color: colorTheme.positiveValueColor,
+                          fontFamily: branding.bodyFont,
+                          fontWeight: "bold",
+                          padding: "2px 8px",
+                          borderRadius: "4px",
+                        }}
+                      >
+                        0.00%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+  
+              {subAssetClassChartType === "pie" && (
+                <div className="mt-4 flex-1 min-h-0 flex items-center justify-center">
+                  <svg className="h-full w-full max-h-[300px]" viewBox="0 0 500 400">
+                    {/* Pie chart */}
+                    <g transform="translate(200, 200)">
+                      {/* Listed Equities: 68.35% */}
+                      <path d="M0,0 L0,-150 A150,150 0 1,1 -146.5,32.5 Z" fill="#a5785a" stroke="white" strokeWidth="2" />
+                      {/* Bonds: 21.12% */}
+                      <path
+                        d="M0,0 L-146.5,32.5 A150,150 0 0,1 -39.1,144.5 Z"
+                        fill="#7f9d9d"
+                        stroke="white"
+                        strokeWidth="2"
+                      />
+                      {/* Equity Structured Products: 7.20% */}
+                      <path
+                        d="M0,0 L-39.1,144.5 A150,150 0 0,1 39.1,144.5 Z"
+                        fill="#4c6b9c"
+                        stroke="white"
+                        strokeWidth="2"
+                      />
+                      {/* Equity Funds: 4.14% */}
+                      <path
+                        d="M0,0 L39.1,144.5 A150,150 0 0,1 65.3,135.0 Z"
+                        fill="#e6eef2"
+                        stroke="white"
+                        strokeWidth="2"
+                      />
+                      {/* Fixed Income Funds: 0.90% */}
+                      <path
+                        d="M0,0 L65.3,135.0 A150,150 0 0,1 0,-150 Z"
+                        fill="#1e3a4f"
+                        stroke="white"
+                        strokeWidth="2"
+                      />
+                    </g>
+  
+                    {/* Legend */}
+                    <g transform="translate(380, 100)">
+                      <rect x="0" y="0" width="15" height="15" fill="#a5785a" />
+                      <text
+                        x="25"
+                        y="12"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Listed Equities (68.35%)
+                      </text>
+  
+                      <rect x="0" y="25" width="15" height="15" fill="#7f9d9d" />
+                      <text
+                        x="25"
+                        y="37"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Bonds (21.12%)
+                      </text>
+  
+                      <rect x="0" y="50" width="15" height="15" fill="#4c6b9c" />
+                      <text
+                        x="25"
+                        y="62"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Equity Structured Products (7.20%)
+                      </text>
+  
+                      <rect x="0" y="75" width="15" height="15" fill="#e6eef2" />
+                      <text
+                        x="25"
+                        y="87"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Equity Funds (4.14%)
+                      </text>
+  
+                      <rect x="0" y="100" width="15" height="15" fill="#1e3a4f" />
+                      <text
+                        x="25"
+                        y="112"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Fixed Income Funds (0.90%)
+                      </text>
+                    </g>
+                  </svg>
+                </div>
+              )}
+  
+              {subAssetClassChartType === "bar" && (
+                <div className="mt-4 flex-1 min-h-0">
+                  <div className="relative h-full w-full">
+                    <svg className="h-full w-full" viewBox="0 0 500 350" preserveAspectRatio="none">
+                      {/* Y-axis */}
+                      <line x1="60" y1="30" x2="60" y2="280" stroke="#e2e8f0" strokeWidth="1" />
+                      {/* X-axis */}
+                      <line x1="60" y1="280" x2="480" y2="280" stroke="#e2e8f0" strokeWidth="1" />
+                      {/* Y-axis labels */}
+                      <text
+                        x="55"
+                        y="280"
+                        textAnchor="end"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}
+                      >
+                        0%
+                      </text>
+                      <text
+                        x="55"
+                        y="220"
+                        textAnchor="end"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}
+                      >
+                        20%
+                      </text>
+                      <text
+                        x="55"
+                        y="160"
+                        textAnchor="end"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}
+                      >
+                        40%
+                      </text>
+                      <text
+                        x="55"
+                        y="100"
+                        textAnchor="end"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}
+                      >
+                        60%
+                      </text>
+                      <text
+                        x="55"
+                        y="40"
+                        textAnchor="end"
+                        fontSize="12"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}
+                      >
+                        80%
+                      </text>
+                      {/* Horizontal grid lines */}
+                      <line x1="60" y1="220" x2="480" y2="220" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                      <line x1="60" y1="160" x2="480" y2="160" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                      <line x1="60" y1="100" x2="480" y2="100" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                      <line x1="60" y1="40" x2="480" y2="40" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                      {/* Bars */}
+                      <rect x="90" y="55" width="60" height="225" fill="#a5785a" /> {/* Listed Equities: 68.35% */}
+                      <rect x="170" y="225" width="60" height="55" fill="#7f9d9d" /> {/* Bonds: 21.12% */}
+                      <rect x="250" y="266" width="60" height="14" fill="#4c6b9c" /> {/* Equity Structured Products: 7.20% */}
+                      <rect x="330" y="276" width="60" height="4" fill="#e6eef2" /> {/* Equity Funds: 4.14% */}
+                      <rect x="410" y="278" width="60" height="2" fill="#1e3a4f" /> {/* Fixed Income Funds: 0.90% */}
+                      {/* X-axis labels */}
+                      <text
+                        x="120"
+                        y="300"
+                        textAnchor="middle"
+                        fontSize="10"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Listed Equities
+                      </text>
+                      <text
+                        x="200"
+                        y="300"
+                        textAnchor="middle"
+                        fontSize="10"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Bonds
+                      </text>
+                      <text
+                        x="280"
+                        y="300"
+                        textAnchor="middle"
+                        fontSize="10"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Equity Structured Products
+                      </text>
+                      <text
+                        x="360"
+                        y="300"
+                        textAnchor="middle"
+                        fontSize="10"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Equity Funds
+                      </text>
+                      <text
+                        x="440"
+                        y="300"
+                        textAnchor="middle"
+                        fontSize="10"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                      >
+                        Fixed Income Funds
+                      </text>
+                      {/* Value labels */}
+                      <text
+                        x="120"
+                        y="50"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="bold"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}
+                      >
+                        68.35%
+                      </text>
+                      <text
+                        x="200"
+                        y="220"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="bold"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}
+                      >
+                        28.38%
+                      </text>
+                      <text
+                        x="280"
+                        y="261"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="bold"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}
+                      >
+                        15.53%
+                      </text>
+                      <text
+                        x="360"
+                        y="271"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="bold"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}
+                      >
+                        7.25%
+                      </text>
+                      <text
+                        x="440"
+                        y="273"
+                        textAnchor="middle"
+                        fontSize="10"
+                        fontWeight="bold"
+                        style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}
+                      >
+                        3.77%
+                      </text>
+                    </svg>
+                  </div>
+                </div>
+              )}
+  
+              {subAssetClassChartType === "table" && (
+                <div className="mt-4 flex-1 min-h-0 overflow-auto">
+                  <table className="w-full text-sm">
+                    <thead>
+                      <tr className="border-b text-xs text-gray-600">
+                        <th
+                          className="pb-2 text-left font-normal"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          Asset Class
+                        </th>
+                        <th
+                          className="pb-2 text-right font-normal"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          Allocation
+                        </th>
+                        <th
+                          className="pb-2 text-right font-normal"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          Current Value
+                        </th>
+                        <th
+                          className="pb-2 text-right font-normal"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          Absolute Return
+                        </th>
+                        <th
+                          className="pb-2 text-right font-normal"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          MWR Contribution
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-xs">
+                      <tr className="border-b">
+                        <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>
+                          Equities
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          45.07%
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $8.94M
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $8.21M
+                        </td>
+                        <td
+                          className="py-2 text-right text-green-600"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.positiveValueColor }}
+                        >
+                          +12.96%
+                        </td>
+                      </tr>
+                      <tr className="border-b">
+                        <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>
+                          Fixed Income
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          28.38%
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $5.66M
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          -$56.84K
+                        </td>
+                        <td
+                          className="py-2 text-right text-red-600"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.negativeValueColor }}
+                        >
+                          -0.84%
+                        </td>
+                      </tr>
+                      <tr className="border-b">
+                        <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>
+                          Alternatives
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          15.53%
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $2.90M
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $22.45K
+                        </td>
+                        <td
+                          className="py-2 text-right text-green-600"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.positiveValueColor }}
+                        >
+                          +0.53%
+                        </td>
+                      </tr>
+                      <tr className="border-b">
+                        <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>
+                          Real Estate
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          7.25%
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $1.45M
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $8.32K
+                        </td>
+                        <td
+                          className="py-2 text-right text-green-600"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.positiveValueColor }}
+                        >
+                          +0.18%
+                        </td>
+                      </tr>
+                      <tr className="border-b">
+                        <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>
+                          Cash
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          3.77%
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          $0.75M
+                        </td>
+                        <td
+                          className="py-2 text-right"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}
+                        >
+                          -$2.23K
+                        </td>
+                        <td
+                          className="py-2 text-right text-red-600"
+                          style={{ fontFamily: branding.bodyFont, color: colorTheme.negativeValueColor }}
+                        >
+                          -0.05%
+                        </td>
+                      </tr>
+                      <tr className="font-semibold">
+                        <td
+                          className="pt-2"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          Total
+                        </td>
+                        <td
+                          className="pt-2 text-right"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          100.00%
+                        </td>
+                        <td
+                          className="pt-2 text-right"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          $19.90M
+                        </td>
+                        <td
+                          className="pt-2 text-right"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}
+                        >
+                          $8.19M
+                        </td>
+                        <td
+                          className="pt-2 text-right text-green-600"
+                          style={{ fontFamily: branding.headingFont, color: colorTheme.positiveValueColor }}
+                        >
+                          +12.78%
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )
+          case "currency-distribution":
+            const currencyDistributionChartType = widgetChartTypes[component.id] || "default"
+    
+            return (
+              <div className="flex h-full w-full flex-col rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <p
+                      className="text-lg font-medium"
+                      style={{ color: colorTheme.headingTextColor, fontFamily: branding.headingFont }}
+                    >
+                      Currency Wise Distribution
+                    </p>
+                    <Info className="h-4 w-4 text-muted-foreground" />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="sm" className="h-8 px-2">
+                          {currencyDistributionChartType === "default" && <PieChartIcon className="h-4 w-4 mr-1" />}
+                          {currencyDistributionChartType === "table" && <Table className="h-4 w-4 mr-1" />}
+                          {currencyDistributionChartType === "pie" && <PieChart className="h-4 w-4 mr-1" />}
+                          {currencyDistributionChartType === "bar" && <BarChart3 className="h-4 w-4 mr-1" />}
+                          <ChevronDown className="h-3 w-3" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "default")}> <PieChartIcon className="mr-2 h-4 w-4" /> Default View </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "pie")}> <PieChart className="mr-2 h-4 w-4" /> Pie Chart </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "bar")}> <BarChart3 className="mr-2 h-4 w-4" /> Bar Chart </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleChartTypeChange(component.id, "table")}> <Table className="mr-2 h-4 w-4" /> Table View </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                    <ExternalLink className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                </div>
+
+                {/* Currency Data */}
+                {currencyDistributionChartType === "default" && (
+                  <div className="mt-4 space-y-6 overflow-auto max-h-[calc(100%-40px)]">
+                    {/* US Dollar */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>US Dollar ($)</span>
+                        <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>75.07%</span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-gray-200">
+                        <div className="h-2 rounded-full" style={{ width: "75.07%", backgroundColor: "#4F46E5" }}></div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div>
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 14.94M</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Current Value</div>
+                        </div>
+                        <div className="text-right">
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 1.21M</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Absolute return</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Contribution to Portfolio MWR</div>
+                        <div style={{ backgroundColor: "rgba(22, 163, 74, 0.1)", color: colorTheme.positiveValueColor, fontFamily: branding.bodyFont, fontWeight: "bold", padding: "2px 8px", borderRadius: "4px" }}>17.96%</div>
+                      </div>
+                    </div>
+
+                    <div className="h-px w-full bg-gray-200"></div>
+
+                    {/* Pound Sterling */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Pound Sterling (£)</span>
+                        <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>18.38%</span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-gray-200">
+                        <div className="h-2 rounded-full" style={{ width: "18.38%", backgroundColor: "#E11D48" }}></div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div>
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 3.66M</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Current Value</div>
+                        </div>
+                        <div className="text-right">
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 36.84K</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Absolute return</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Contribution to Portfolio MWR</div>
+                        <div style={{ backgroundColor: "rgba(220, 38, 38, 0.1)", color: colorTheme.negativeValueColor, fontFamily: branding.bodyFont, fontWeight: "bold", padding: "2px 8px", borderRadius: "4px" }}>-0.54%</div>
+                      </div>
+                    </div>
+
+                    <div className="h-px w-full bg-gray-200"></div>
+
+                    {/* Euro */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Euro (€)</span>
+                        <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>4.53%</span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-gray-200">
+                        <div className="h-2 rounded-full" style={{ width: "4.53%", backgroundColor: "#16A34A" }}></div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div>
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 902.53K</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Current Value</div>
+                        </div>
+                        <div className="text-right">
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 353.56K</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Absolute return</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Contribution to Portfolio MWR</div>
+                        <div style={{ backgroundColor: "rgba(220, 38, 38, 0.1)", color: colorTheme.negativeValueColor, fontFamily: branding.bodyFont, fontWeight: "bold", padding: "2px 8px", borderRadius: "4px" }}>-5.23%</div>
+                      </div>
+                    </div>
+
+                    <div className="h-px w-full bg-gray-200"></div>
+
+                    {/* Swiss Franc */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Swiss Franc (Fr)</span>
+                        <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>1.07%</span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-gray-200">
+                        <div className="h-2 rounded-full" style={{ width: "1.07%", backgroundColor: "#F59E42" }}></div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div>
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 212.61K</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Current Value</div>
+                        </div>
+                        <div className="text-right">
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 202.67K</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Absolute return</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Contribution to Portfolio MWR</div>
+                        <div style={{ backgroundColor: "rgba(220, 38, 38, 0.1)", color: colorTheme.negativeValueColor, fontFamily: branding.bodyFont, fontWeight: "bold", padding: "2px 8px", borderRadius: "4px" }}>-3.00%</div>
+                      </div>
+                    </div>
+
+                    <div className="h-px w-full bg-gray-200"></div>
+
+                    {/* Indian Rupee */}
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Indian Rupee (₹)</span>
+                        <span style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>0.95%</span>
+                      </div>
+                      <div className="h-2 w-full rounded-full bg-gray-200">
+                        <div className="h-2 rounded-full" style={{ width: "0.95%", backgroundColor: "#6366F1" }}></div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div>
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>$ 188.35K</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Current Value</div>
+                        </div>
+                        <div className="text-right">
+                          <div style={{ fontFamily: branding.bodyFont, fontWeight: "bold" }}>- $ 24.63K</div>
+                          <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Absolute return</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <div style={{ color: colorTheme.mutedTextColor, fontFamily: branding.bodyFont }}>Contribution to Portfolio MWR</div>
+                        <div style={{ backgroundColor: "rgba(220, 38, 38, 0.1)", color: colorTheme.negativeValueColor, fontFamily: branding.bodyFont, fontWeight: "bold", padding: "2px 8px", borderRadius: "4px" }}>-0.36%</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Pie, Bar, and Table views can be updated similarly with the new data if needed */}
+                {currencyDistributionChartType === "pie" && (
+                  <div className="mt-4 flex-1 min-h-0 flex items-center justify-center">
+                    <svg className="h-full w-full max-h-[300px]" viewBox="0 0 500 400">
+                      {/* Pie chart */}
+                      <g transform="translate(200, 200)">
+                        {/* US Dollar: 75.07% */}
+                        <path d="M0,0 L0,-150 A150,150 0 1,1 -146.5,32.5 Z" fill="#4F46E5" stroke="white" strokeWidth="2" />
+                        {/* Pound Sterling: 18.38% */}
+                        <path d="M0,0 L-146.5,32.5 A150,150 0 0,1 -39.1,144.5 Z" fill="#E11D48" stroke="white" strokeWidth="2" />
+                        {/* Euro: 4.53% */}
+                        <path d="M0,0 L-39.1,144.5 A150,150 0 0,1 39.1,144.5 Z" fill="#16A34A" stroke="white" strokeWidth="2" />
+                        {/* Swiss Franc: 1.07% */}
+                        <path d="M0,0 L39.1,144.5 A150,150 0 0,1 65.3,135.0 Z" fill="#F59E42" stroke="white" strokeWidth="2" />
+                        {/* Indian Rupee: 0.95% */}
+                        <path d="M0,0 L65.3,135.0 A150,150 0 0,1 0,-150 Z" fill="#6366F1" stroke="white" strokeWidth="2" />
+                      </g>
+
+                      {/* Legend */}
+                      <g transform="translate(380, 100)">
+                        <rect x="0" y="0" width="15" height="15" fill="#4F46E5" />
+                        <text x="25" y="12" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>US Dollar (75.07%)</text>
+
+                        <rect x="0" y="25" width="15" height="15" fill="#E11D48" />
+                        <text x="25" y="37" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Pound Sterling (18.38%)</text>
+
+                        <rect x="0" y="50" width="15" height="15" fill="#16A34A" />
+                        <text x="25" y="62" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Euro (4.53%)</text>
+
+                        <rect x="0" y="75" width="15" height="15" fill="#F59E42" />
+                        <text x="25" y="87" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Swiss Franc (1.07%)</text>
+
+                        <rect x="0" y="100" width="15" height="15" fill="#6366F1" />
+                        <text x="25" y="112" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Indian Rupee (0.95%)</text>
+                      </g>
+                    </svg>
+                  </div>
+                )}
+
+                {currencyDistributionChartType === "bar" && (
+                  <div className="mt-4 flex-1 min-h-0">
+                    <div className="relative h-full w-full">
+                      <svg className="h-full w-full" viewBox="0 0 500 350" preserveAspectRatio="none">
+                        {/* Y-axis */}
+                        <line x1="60" y1="30" x2="60" y2="280" stroke="#e2e8f0" strokeWidth="1" />
+                        {/* X-axis */}
+                        <line x1="60" y1="280" x2="480" y2="280" stroke="#e2e8f0" strokeWidth="1" />
+                        {/* Y-axis labels */}
+                        <text x="55" y="280" textAnchor="end" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}>0%</text>
+                        <text x="55" y="220" textAnchor="end" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}>20%</text>
+                        <text x="55" y="160" textAnchor="end" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}>40%</text>
+                        <text x="55" y="100" textAnchor="end" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}>60%</text>
+                        <text x="55" y="40" textAnchor="end" fontSize="12" style={{ fontFamily: branding.bodyFont, color: colorTheme.mutedTextColor }}>80%</text>
+                        {/* Horizontal grid lines */}
+                        <line x1="60" y1="220" x2="480" y2="220" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                        <line x1="60" y1="160" x2="480" y2="160" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                        <line x1="60" y1="100" x2="480" y2="100" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                        <line x1="60" y1="40" x2="480" y2="40" stroke="#e2e8f0" strokeWidth="1" strokeDasharray="4" />
+                        {/* Bars */}
+                        <rect x="90" y="55" width="60" height="225" fill="#4F46E5" /> {/* US Dollar: 75.07% */}
+                        <rect x="170" y="225" width="60" height="55" fill="#E11D48" /> {/* Pound Sterling: 18.38% */}
+                        <rect x="250" y="266" width="60" height="14" fill="#16A34A" /> {/* Euro: 4.53% */}
+                        <rect x="330" y="276" width="60" height="4" fill="#F59E42" /> {/* Swiss Franc: 1.07% */}
+                        <rect x="410" y="278" width="60" height="2" fill="#6366F1" /> {/* Indian Rupee: 0.95% */}
+                        {/* X-axis labels */}
+                        <text x="120" y="300" textAnchor="middle" fontSize="10" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>US Dollar</text>
+                        <text x="200" y="300" textAnchor="middle" fontSize="10" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Pound Sterling</text>
+                        <text x="280" y="300" textAnchor="middle" fontSize="10" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Euro</text>
+                        <text x="360" y="300" textAnchor="middle" fontSize="10" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Swiss Franc</text>
+                        <text x="440" y="300" textAnchor="middle" fontSize="10" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Indian Rupee</text>
+                        {/* Value labels */}
+                        <text x="120" y="50" textAnchor="middle" fontSize="10" fontWeight="bold" style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}>75.07%</text>
+                        <text x="200" y="220" textAnchor="middle" fontSize="10" fontWeight="bold" style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}>18.38%</text>
+                        <text x="280" y="261" textAnchor="middle" fontSize="10" fontWeight="bold" style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}>4.53%</text>
+                        <text x="360" y="271" textAnchor="middle" fontSize="10" fontWeight="bold" style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}>1.07%</text>
+                        <text x="440" y="273" textAnchor="middle" fontSize="10" fontWeight="bold" style={{ fontFamily: branding.bodyFont, color: colorTheme.headingTextColor }}>0.95%</text>
+                      </svg>
+                    </div>
+                  </div>
+                )}
+
+                {currencyDistributionChartType === "table" && (
+                  <div className="mt-4 flex-1 min-h-0 overflow-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="border-b text-xs text-gray-600">
+                          <th className="pb-2 text-left font-normal" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>Currency</th>
+                          <th className="pb-2 text-right font-normal" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>Allocation</th>
+                          <th className="pb-2 text-right font-normal" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>Current Value</th>
+                          <th className="pb-2 text-right font-normal" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>Absolute Return</th>
+                          <th className="pb-2 text-right font-normal" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>MWR Contribution</th>
+                        </tr>
+                      </thead>
+                      <tbody className="text-xs">
+                        <tr className="border-b">
+                          <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>US Dollar ($)</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>75.07%</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>$ 14.94M</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>$ 1.21M</td>
+                          <td className="py-2 text-right text-green-600" style={{ fontFamily: branding.bodyFont, color: colorTheme.positiveValueColor }}>17.96%</td>
+                        </tr>
+                        <tr className="border-b">
+                          <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Pound Sterling (£)</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>18.38%</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>$ 3.66M</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>- $ 36.84K</td>
+                          <td className="py-2 text-right text-red-600" style={{ fontFamily: branding.bodyFont, color: colorTheme.negativeValueColor }}>-0.54%</td>
+                        </tr>
+                        <tr className="border-b">
+                          <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Euro (€)</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>4.53%</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>$ 902.53K</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>- $ 353.56K</td>
+                          <td className="py-2 text-right text-red-600" style={{ fontFamily: branding.bodyFont, color: colorTheme.negativeValueColor }}>-5.23%</td>
+                        </tr>
+                        <tr className="border-b">
+                          <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Swiss Franc (Fr)</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>1.07%</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>$ 212.61K</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>- $ 202.67K</td>
+                          <td className="py-2 text-right text-red-600" style={{ fontFamily: branding.bodyFont, color: colorTheme.negativeValueColor }}>-3.00%</td>
+                        </tr>
+                        <tr className="border-b">
+                          <td className="py-2" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>Indian Rupee (₹)</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>0.95%</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>$ 188.35K</td>
+                          <td className="py-2 text-right" style={{ fontFamily: branding.bodyFont, color: colorTheme.bodyTextColor }}>- $ 24.63K</td>
+                          <td className="py-2 text-right text-red-600" style={{ fontFamily: branding.bodyFont, color: colorTheme.negativeValueColor }}>-0.36%</td>
+                        </tr>
+                        <tr className="font-semibold">
+                          <td className="pt-2" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>Total</td>
+                          <td className="pt-2 text-right" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>100.00%</td>
+                          <td className="pt-2 text-right" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>$ 19.90M</td>
+                          <td className="pt-2 text-right" style={{ fontFamily: branding.headingFont, color: colorTheme.headingTextColor }}>$ 0.59M</td>
+                          <td className="pt-2 text-right text-green-600" style={{ fontFamily: branding.headingFont, color: colorTheme.positiveValueColor }}>8.83%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )
       case "performance-metric":
         return (
           <div className="flex h-full w-full flex-col items-center justify-center rounded border border-dashed p-4">

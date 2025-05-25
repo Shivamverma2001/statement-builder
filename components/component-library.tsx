@@ -39,6 +39,7 @@ interface ComponentLibraryProps {
 }
 
 export function ComponentLibrary({ onSelectComponent }: ComponentLibraryProps) {
+  console.log("onSelectComponent42", onSelectComponent)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
