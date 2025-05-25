@@ -489,9 +489,6 @@ export function SectionCanvas({ sectionId, selectedComponent }: SectionCanvasPro
             >
               $19.91M
             </p>
-            <p className="mt-1 text-xs" style={{ color: colorTheme.positiveValueColor }}>
-              +2.34% ($456K)
-            </p>
           </div>
         )
       case "mwr":
